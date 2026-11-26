@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Цех — единая система управления цехом
 
-## Getting Started
+Веб-приложение для мебельного/столярного цеха с ЧПУ: заказы → техкарты → склад → закупки → производство → отгрузка.
 
-First, run the development server:
+**Стек:** Next.js 16 + TypeScript + Tailwind CSS, Supabase (PostgreSQL, вход, файлы, RLS) локально в Docker.
+
+---
+
+## Первый запуск (один раз)
+
+### 1. Установите программы
+
+| Программа | Зачем | Где взять |
+|---|---|---|
+| **Docker Desktop** | запускает базу данных Supabase | https://www.docker.com/products/docker-desktop/ |
+| **Node.js 22 LTS** | запускает сайт | https://nodejs.org/ (кнопка LTS) |
+| **Git** | скачивает и сохраняет код | https://git-scm.com/downloads |
+| **VS Code** (желательно) | редактор кода | https://code.visualstudio.com/ |
+
+После установки **запустите Docker Desktop** и дождитесь, пока он напишет «Engine running».
+На Windows Docker может попросить включить WSL 2 — соглашайтесь и перезагрузите компьютер.
+
+Проверьте в терминале (на Windows — PowerShell):
+
+```bash
+node -v
+```
+
+```bash
+docker -v
+```
+
+```bash
+git -v
+```
+
+### 2. Скачайте проект и установите зависимости
+
+```bash
+git clone https://github.com/ВАШ-ЛОГИН/ceh.git
+```
+
+```bash
+cd ceh
+```
+
+```bash
+npm install
+```
+
+### 3. Запустите базу данных
+
+```bash
+npm run db:start
+```
+
+Первый раз скачивается несколько гигабайт — это может занять 5–15 минут. Потом запуск — секунды.
+
+### 4. Создайте файл настроек
+
+```bash
+npm run setup:env
+```
+
+### 5. Запустите сайт
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте в браузере: **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Каждый день
 
-## Learn More
+1. Запустить Docker Desktop.
+2. `npm run db:start` — база.
+3. `npm run dev` — сайт.
+4. Закончили — `Ctrl + C` в терминале с сайтом и `npm run db:stop`.
 
-To learn more about Next.js, take a look at the following resources:
+### Забрать новую версию кода
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+git pull
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install
+```
 
-## Deploy on Vercel
+```bash
+npm run db:reset
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> ⚠️ `db:reset` **стирает локальную базу** и создаёт её заново с тестовыми данными.
+> Пока мы в разработке — это нормально и удобно.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Тестовые пользователи
+
+Пароль у всех: **test1234**
+
+| Email | Роли |
+|---|---|
+| director@test.kz | Директор + Технолог |
+| sales1@test.kz | Продажи (Айгерим) |
+| sales2@test.kz | Продажи (Ерлан) |
+| zakup@test.kz | Закупки |
+| master@test.kz | Производство (мастер) |
+| sklad@test.kz | Склад |
+
+## Открыть с телефона
+
+Телефон и компьютер должны быть в одной Wi-Fi сети.
+Узнайте IP компьютера (Windows: `ipconfig`, macOS: Настройки → Wi-Fi → Подробнее), например `192.168.1.25`,
+и откройте на телефоне `http://192.168.1.25:3000`.
+
+## Полезные адреса
+
+- **http://127.0.0.1:54323** — Supabase Studio: смотреть таблицы базы глазами.
+- **http://127.0.0.1:54324** — почтовый ящик для тестовых писем.
+
+## Команды
+
+| Команда | Что делает |
+|---|---|
+| `npm run dev` | запустить сайт для разработки |
+| `npm test` | автотесты расчётов |
+| `npm run test:db` | автотесты прав доступа в базе (RLS) |
+| `npm run db:start` / `db:stop` | запустить / остановить базу |
+| `npm run db:reset` | пересоздать базу с тестовыми данными |
+| `npm run db:types` | обновить типы TypeScript по базе |
+| `npm run setup:env` | создать файл `.env.local` |
+
+## Структура
+
+```
+supabase/migrations/   — SQL: таблицы, правила доступа (RLS), триггеры
+supabase/seed.sql      — тестовые данные
+supabase/tests/        — автотесты прав доступа
+src/app/               — страницы
+src/components/        — общие элементы интерфейса
+src/lib/               — подключение к базе, роли, форматы (₸, даты)
+```
+
+## Если что-то не работает
+
+- **«Cannot connect to the Docker daemon»** — не запущен Docker Desktop.
+- **«port is already allocated»** — база уже запущена или порт занят. Выполните `npm run db:stop`, затем `npm run db:start`.
+- **Страница входа пишет ошибку подключения** — выполните `npm run setup:env` и перезапустите `npm run dev`.
