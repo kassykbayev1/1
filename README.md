@@ -37,7 +37,7 @@ git -v
 ### 2. Скачайте проект и установите зависимости
 
 ```bash
-git clone https://github.com/ВАШ-ЛОГИН/ceh.git
+git clone https://github.com/kassykbayev1/1.git ceh
 ```
 
 ```bash
