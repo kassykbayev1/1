@@ -30,10 +30,25 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/purchases", label: "Закупки", roles: ["director", "purchasing", "warehouse"], ready: false },
   { href: "/production", label: "Производство", roles: ["director", "production", "technologist"], ready: false },
   { href: "/tasks", label: "Поручения", roles: "all", ready: false },
-  { href: "/catalogs", label: "Справочники", roles: ["director", "technologist", "purchasing", "warehouse"], ready: false },
+  { href: "/clients", label: "Клиенты", roles: ["director", "sales"], ready: true },
+  { href: "/catalogs", label: "Справочники", roles: ["director", "technologist", "purchasing", "warehouse"], ready: true },
   { href: "/admin/users", label: "Сотрудники", roles: ["director"], ready: true },
 ];
 
 export function canSee(item: NavItem, roles: Role[]): boolean {
   return item.roles === "all" || item.roles.some((r) => roles.includes(r));
 }
+
+/** Пересекаются ли роли пользователя со списком разрешённых */
+export function hasAny(userRoles: Role[], allowed: Role[]): boolean {
+  return userRoles.some((r) => allowed.includes(r));
+}
+
+// Кто может ВЕСТИ справочники (совпадает с правилами RLS в базе).
+export const CAN_EDIT = {
+  materials: ["director", "technologist", "purchasing", "warehouse"] as Role[],
+  workCenters: ["director", "technologist"] as Role[],
+  holidays: ["director"] as Role[],
+  suppliers: ["director", "purchasing"] as Role[],
+  clients: ["director", "sales"] as Role[],
+};

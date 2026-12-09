@@ -43,6 +43,54 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"clients": {
+                  Row: {
+                    "address": string | null,"comment": string | null,"contact_person": string | null,"created_at": string,"email": string | null,"id": string,"name": string,"owner_id": string,"phone": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"comment"?: string | null,"contact_person"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"name": string,"owner_id"?: string,"phone"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "address"?: string | null,"comment"?: string | null,"contact_person"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"name"?: string,"owner_id"?: string,"phone"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clients_owner_id_fkey"
+      columns: ["owner_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"holidays": {
+                  Row: {
+                    "day": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day": string,"name": string
+                  }
+                  Update: {
+                    "day"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"materials": {
+                  Row: {
+                    "category": string | null,"comment": string | null,"created_at": string,"id": string,"is_active": boolean,"is_discrete": boolean,"min_stock": number,"name": string,"unit": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category"?: string | null,"comment"?: string | null,"created_at"?: string,"id"?: string,"is_active"?: boolean,"is_discrete"?: boolean,"min_stock"?: number,"name": string,"unit": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category"?: string | null,"comment"?: string | null,"created_at"?: string,"id"?: string,"is_active"?: boolean,"is_discrete"?: boolean,"min_stock"?: number,"name"?: string,"unit"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"email": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null
@@ -53,6 +101,20 @@ isOneToOne: false
                   }
                   Update: {
                     "created_at"?: string,"email"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"phone"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"suppliers": {
+                  Row: {
+                    "address": string | null,"bin": string | null,"comment": string | null,"contact_person": string | null,"created_at": string,"email": string | null,"id": string,"is_active": boolean,"name": string,"phone": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"bin"?: string | null,"comment"?: string | null,"contact_person"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"is_active"?: boolean,"name": string,"phone"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "address"?: string | null,"bin"?: string | null,"comment"?: string | null,"contact_person"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"is_active"?: boolean,"name"?: string,"phone"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -76,6 +138,20 @@ isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
+                  ]
+                },"work_centers": {
+                  Row: {
+                    "comment": string | null,"created_at": string,"hours_per_day": number,"id": string,"is_active": boolean,"name": string,"shift_start": string,"sort_order": number,"updated_at": string,"work_days": (number)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "comment"?: string | null,"created_at"?: string,"hours_per_day"?: number,"id"?: string,"is_active"?: boolean,"name": string,"shift_start"?: string,"sort_order"?: number,"updated_at"?: string,"work_days"?: (number)[]
+                  }
+                  Update: {
+                    "comment"?: string | null,"created_at"?: string,"hours_per_day"?: number,"id"?: string,"is_active"?: boolean,"name"?: string,"shift_start"?: string,"sort_order"?: number,"updated_at"?: string,"work_days"?: (number)[]
+                  }
+                  Relationships: [
+                    
                   ]
                 }
           }

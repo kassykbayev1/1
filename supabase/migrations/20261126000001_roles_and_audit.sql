@@ -175,7 +175,7 @@ begin
   values (
     auth.uid(),
     tg_table_name,
-    coalesce(rec ->> 'id', rec ->> 'user_id'),
+    coalesce(rec ->> 'id', rec ->> 'user_id', rec ->> 'day'),
     tg_op,
     case when tg_op in ('UPDATE', 'DELETE') then to_jsonb(old) end,
     case when tg_op in ('INSERT', 'UPDATE') then to_jsonb(new) end
